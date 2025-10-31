@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 255, 255, 255;
+    --foreground: 15, 23, 42;
+    --muted: 248, 250, 252;
+    --muted-foreground: 100, 116, 139;
+    --popover: 255, 255, 255;
+    --popover-foreground: 15, 23, 42;
+    --border: 226, 232, 240;
+    --input: 226, 232, 240;
+    --card: 255, 255, 255;
+    --card-foreground: 15, 23, 42;
+    --primary: 8, 145, 178;
+    --primary-foreground: 255, 255, 255;
+    --secondary: 6, 182, 212;
+    --secondary-foreground: 255, 255, 255;
+    --accent: 8, 145, 178;
+    --accent-foreground: 255, 255, 255;
+    --destructive: 239, 68, 68;
+    --destructive-foreground: 255, 255, 255;
+    --ring: 8, 145, 178;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 15, 23, 42;
+    --foreground: 248, 250, 252;
+    --muted: 30, 41, 59;
+    --muted-foreground: 148, 163, 184;
+    --accent: 30, 41, 59;
+    --accent-foreground: 248, 250, 252;
+    --popover: 15, 23, 42;
+    --popover-foreground: 248, 250, 252;
+    --border: 51, 65, 85;
+    --input: 51, 65, 85;
+    --card: 30, 41, 59;
+    --card-foreground: 248, 250, 252;
+    --primary: 34, 211, 238;
+    --primary-foreground: 15, 23, 42;
+    --secondary: 103, 232, 249;
+    --secondary-foreground: 15, 23, 42;
+    --accent: 6, 182, 212;
+    --accent-foreground: 15, 23, 42;
+    --destructive: 239, 68, 68;
+    --destructive-foreground: 255, 255, 255;
+    --ring: 34, 211, 238;
+  }
+
+  /* Border styles handled by Tailwind config */
+
+  body {
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+  }
+}
+
+/* Zen-inspired animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Haiku text styling */
+.haiku-text {
+  font-family: 'Inter', serif;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.haiku-line {
+  margin: 0.5rem 0;
+  transition: opacity 0.3s ease;
+}
+
+.haiku-line:nth-child(1) {
+  font-size: 1.125rem;
+}
+
+.haiku-line:nth-child(2) {
+  font-size: 1.25rem;
+  margin: 1rem 0;
+}
+
+.haiku-line:nth-child(3) {
+  font-size: 1.125rem;
+}
+
+/* Glassmorphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass {
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
